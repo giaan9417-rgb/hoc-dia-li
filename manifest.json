@@ -1,0 +1,16 @@
+{
+  "name": "Ứng dụng học Địa lí",
+  "short_name": "Địa lí",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2e7d32",
+  "description": "Ứng dụng học tập môn Địa lí tích hợp AI dành cho học sinh",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

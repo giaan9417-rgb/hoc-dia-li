@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ứng dụng học Địa lí - PWA</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2e7d32">
+    <style>
+        :root {
+            --primary-color: #2e7d32;
+            --secondary-color: #f1f8e9;
+            --accent-color: #ffa000;
+            --text-dark: #333;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        body { background-color: #f5f5f5; color: var(--text-dark); display: flex; flex-direction: column; min-height: 100vh; }
+
+        header { background: var(--primary-color); color: var(--white); padding: 1.5rem; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        header h1 { font-size: 1.5rem; }
+        header p { font-size: 0.9rem; opacity: 0.9; }
+
+        nav { background: var(--white); position: sticky; top: 0; z-index: 100; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        nav ul { display: flex; list-style: none; justify-content: space-around; }
+        nav ul li a { display: block; padding: 1rem 0.5rem; text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 0.85rem; transition: 0.3s; cursor: pointer; }
+        nav ul li a.active { color: var(--primary-color); border-bottom: 3px solid var(--primary-color); }
+
+        main { flex: 1; padding: 1rem; max-width: 800px; margin: 0 auto; width: 100%; }
+        .page { display: none; animation: fadeIn 0.4s ease; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card { background: var(--white); padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 1rem; }
+        h2 { color: var(--primary-color); margin-bottom: 1rem; border-left: 4px solid var(--accent-color); padding-left: 10px; }
+
+        /* Chat UI */
+        #chat-window { height: 300px; overflow-y: auto; border: 1px solid #ddd; border-radius: 5px; padding: 1rem; background: #fafafa; margin-bottom: 1rem; display: flex; flex-direction: column; }
+        .msg { margin-bottom: 0.8rem; padding: 8px 12px; border-radius: 15px; max-width: 80%; font-size: 0.9rem; line-height: 1.4; }
+        .msg.bot { background: #e0e0e0; align-self: flex-start; }
+        .msg.user { background: var(--primary-color); color: white; align-self: flex-end; }
+        .chat-input { display: flex; gap: 8px; }
+        .chat-input input { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 20px; outline: none; }
+        .chat-input button { background: var(--primary-color); color: white; border: none; padding: 0 20px; border-radius: 20px; cursor: pointer; }
+
+        footer { background: #333; color: #ccc; text-align: center; padding: 1rem; font-size: 0.8rem; }
+
+        ul.lesson-list { margin-left: 1.5rem; margin-bottom: 1rem; }
+        ul.lesson-list li { margin-bottom: 0.5rem; }
+        .quiz { background: var(--secondary-color); padding: 1rem; border-radius: 5px; border-left: 4px solid var(--primary-color); }
+
+        @media (max-width: 480px) {
+            header h1 { font-size: 1.2rem; }
+            nav ul li a { font-size: 0.75rem; padding: 1rem 0.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Ứng dụng học Địa lí</h1>
+        <p>Ứng dụng trí tuệ nhân tạo Gemini trong dạy học Địa lí</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a onclick="showPage('home')" id="nav-home" class="active">Trang chủ</a></li>
+            <li><a onclick="showPage('lesson')" id="nav-lesson">Bài học</a></li>
+            <li><a onclick="showPage('ai')" id="nav-ai">Trợ lý Gemini</a></li>
+            <li><a onclick="showPage('contact')" id="nav-contact">Liên hệ</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="home" class="page active">
+            <div class="card">
+                <h2>Giới thiệu mục tiêu</h2>
+                <p>Ứng dụng được thiết kế nhằm hiện đại hóa phương pháp dạy học Địa lí theo chương trình GDPT 2018, giúp học sinh chủ động chiếm lĩnh kiến thức thông qua công nghệ số.</p>
+                <br>
+                <h2>Lợi ích của AI Gemini</h2>
+                <p>Trí tuệ nhân tạo đóng vai trò như một gia sư ảo, hỗ trợ giải đáp thắc mắc tức thời, gợi ý tài liệu học tập và cá nhân hóa lộ trình ôn tập cho từng học sinh.</p>
+            </div>
+        </section>
+
+        <section id="lesson" class="page">
+            <div class="card">
+                <h2>Bài học: Khí hậu Việt Nam</h2>
+                <p>Đặc điểm chung của khí hậu Việt Nam là tính chất nhiệt đới ẩm gió mùa:</p>
+                <ul class="lesson-list">
+                    <li><strong>Tính chất nhiệt đới:</strong> Nhiệt độ trung bình năm trên 20°C, nhiều nắng.</li>
+                    <li><strong>Tính chất ẩm:</strong> Lượng mưa lớn (1500-2000mm/năm), độ ẩm cao trên 80%.</li>
+                    <li><strong>Tính chất gió mùa:</strong> Có hai mùa gió chính (gió mùa mùa đông và gió mùa mùa hạ).</li>
+                </ul>
+                <div class="quiz">
+                    <strong>Câu hỏi ôn tập:</strong>
+                    <ol style="margin-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>Tại sao khí hậu nước ta có độ ẩm cao?</li>
+                        <li>Gió mùa mùa đông có đặc điểm gì đối với miền Bắc?</li>
+                        <li>Sự phân hóa khí hậu giữa miền Bắc và miền Nam khác nhau thế nào?</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section id="ai" class="page">
+            <div class="card">
+                <h2>Trợ lý AI Gemini</h2>
+                <div id="chat-window">
+                    <div class="msg bot">Xin chào! Mình là trợ lý AI học tập. Bạn muốn tìm hiểu gì về môn Địa lí hôm nay?</div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="user-input" placeholder="Hỏi về địa hình, khí hậu...">
+                    <button onclick="sendMessage()">Gửi</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="page">
+            <div class="card">
+                <h2>Thông tin liên hệ</h2>
+                <p>Mọi đóng góp ý kiến cho sáng kiến kinh nghiệm vui lòng gửi về:</p>
+                <p style="margin-top: 10px;">📧 Email: giaovien@dia-li.edu.vn</p>
+                <p>🏫 Đơn vị: Nhóm Địa lí - Trường THCS/THPT</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Ứng dụng phục vụ giảng dạy và nghiên cứu – Sáng kiến kinh nghiệm</p>
+    </footer>
+
+    <script>
+        // Điều hướng trang
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('nav ul li a').forEach(a => a.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            document.getElementById('nav-' + pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Chatbot ảo
+        function sendMessage() {
+            const input = document.getElementById('user-input');
+            const chatWin = document.getElementById('chat-window');
+            if (input.value.trim() === "") return;
+
+            const userMsg = document.createElement('div');
+            userMsg.className = 'msg user';
+            userMsg.textContent = input.value;
+            chatWin.appendChild(userMsg);
+
+            const botMsg = document.createElement('div');
+            botMsg.className = 'msg bot';
+            
+            const q = input.value.toLowerCase();
+            if (q.includes("khí hậu")) {
+                botMsg.textContent = "Khí hậu Việt Nam rất đa dạng. Bạn nên chú ý đến tính chất nhiệt đới ẩm và sự khác biệt giữa hai miền Nam - Bắc nhé!";
+            } else if (q.includes("địa hình")) {
+                botMsg.textContent = "Địa hình nước ta 3/4 là đồi núi, nhưng chủ yếu là đồi núi thấp. Bạn có muốn biết thêm về các dãy núi chính không?";
+            } else {
+                botMsg.textContent = "Đó là một câu hỏi hay! Bạn hãy thử kết hợp đọc SGK và quan sát Atlat Địa lí để tìm câu trả lời chi tiết hơn nhé.";
+            }
+
+            setTimeout(() => {
+                chatWin.appendChild(botMsg);
+                chatWin.scrollTop = chatWin.scrollHeight;
+            }, 500);
+
+            input.value = "";
+            chatWin.scrollTop = chatWin.scrollHeight;
+        }
+
+        // Đăng ký Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                .then(reg => console.log('SW Registered'))
+                .catch(err => console.log('SW Error: ', err));
+            });
+        }
+    </script>
+</body>
+</html>
